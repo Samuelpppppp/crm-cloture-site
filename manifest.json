@@ -1,0 +1,9 @@
+{
+  "name": "CRM Clôture",
+  "short_name": "CRM",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "description": "Application CRM pour gestion de clôtures avec plan 2D",
+  "icons": []
+}

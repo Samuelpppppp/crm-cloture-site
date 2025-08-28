@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<title>CRM Clôture - Plan 2D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="stylesheet" href="crm.css"/>
+</head>
+<body>
+<header>
+  <h2>CRM Clôture - Plan 2D & Gestion</h2>
+</header>
+<div class="container">
+  <aside class="sidebar">
+    <h3>Menu</h3>
+    <button onclick="showPanel('clients')">Clients</button>
+    <button onclick="showPanel('projects')">Projets</button>
+    <button onclick="showPanel('inventory')">Inventaire</button>
+    <button onclick="showPanel('employees')">Employés</button>
+    <button onclick="showPanel('plan')">Plan 2D</button>
+  </aside>
+  <main class="main-panel">
+    <div id="clients" class="panel">
+      <h3>Clients</h3>
+      <input id="clientName" placeholder="Nom client"/>
+      <input id="clientAddress" placeholder="Adresse"/>
+      <input id="clientPhone" placeholder="Téléphone"/>
+      <button onclick="addClient()">Ajouter</button>
+      <ul id="clientsList"></ul>
+    </div>
+    <div id="projects" class="panel" style="display:none">
+      <h3>Projets</h3>
+      <input id="projectName" placeholder="Nom projet"/>
+      <select id="projectClient"></select>
+      <button onclick="addProject()">Ajouter</button>
+      <ul id="projectsList"></ul>
+    </div>
+    <div id="inventory" class="panel" style="display:none">
+      <h3>Inventaire</h3>
+      <input id="itemName" placeholder="Nom matériau"/>
+      <input id="itemQty" type="number" placeholder="Quantité"/>
+      <button onclick="addInventory()">Ajouter</button>
+      <ul id="inventoryList"></ul>
+    </div>
+    <div id="employees" class="panel" style="display:none">
+      <h3>Employés</h3>
+      <input id="employeeName" placeholder="Nom employé"/>
+      <input id="employeeRole" placeholder="Rôle"/>
+      <button onclick="addEmployee()">Ajouter</button>
+      <ul id="employeesList"></ul>
+    </div>
+    <div id="plan" class="panel" style="display:none">
+      <div class="toolbar">
+        <button onclick="setMode('post')">Placer poteau</button>
+        <button onclick="setMode('draw')">Dessiner segment</button>
+        <button onclick="setMode('select')">Sélection</button>
+        <button onclick="setMode('measure')">Mesurer</button>
+        <button onclick="clearPlan()">Tout effacer</button>
+        <span id="modeLabel">Mode: sélection</span>
+      </div>
+      <div id="canvasWrap">
+        <svg id="svg" width="1000" height="600" viewBox="0 0 1000 600"></svg>
+      </div>
+      <div>
+        <button onclick="exportPlan()">Exporter JSON</button>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="crm.js"></script>
+</body>
+</html>
